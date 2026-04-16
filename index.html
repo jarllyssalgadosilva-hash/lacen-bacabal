@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LACEN Bacabal - Agendamento</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; padding: 20px; display: flex; justify-content: center; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 450px; width: 100%; border-top: 5px solid #0284c7; }
+        h2 { color: #0284c7; text-align: center; margin-top: 0; margin-bottom: 5px; }
+        p.subtitle { text-align:center; font-size:14px; color:#64748b; margin-bottom: 25px; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; font-size: 14px; color: #334155; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        input:focus, select:focus { border-color: #0284c7; outline: none; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1); }
+        .btn-whatsapp { 
+            width: 100%; padding: 16px; background-color: #25D366; border: none; 
+            color: white; font-size: 16px; font-weight: bold; border-radius: 8px; 
+            cursor: pointer; margin-top: 25px; transition: background 0.3s ease;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .btn-whatsapp:hover { background-color: #128C7E; }
+        .footer-text { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 20px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Marcação Online</h2>
+    <p class="subtitle">LACEN - Laboratório Central de Bacabal</p>
+
+    <form id="formWpp">
+        <label>Nome Completo do Paciente:</label>
+        <input type="text" id="nome" placeholder="Nome como consta no documento" required>
+
+        <label>Unidade de Solicitação (UBS):</label>
+        <select id="ubs" required>
+            <option value="">Selecione a Unidade...</option>
+            <option value="UBS Pedro Alves Santos">UBS Pedro Alves Santos (Vila Coelho Dias)</option>
+            <option value="UBS Trizidela">UBS Trizidela</option>
+            <option value="UBS Centro">UBS Centro</option>
+            <option value="Outra Unidade">Outra Unidade</option>
+        </select>
+
+        <label>Data Preferencial:</label>
+        <input type="date" id="data" required>
+
+        <label>Turno de Atendimento:</label>
+        <select id="turno" required>
+            <option value="Manhã">Manhã (07h às 11h)</option>
+            <option value="Tarde">Tarde (13h às 17h)</option>
+        </select>
+
+        <button type="submit" class="btn-whatsapp">
+            Confirmar e Enviar via WhatsApp
+        </button>
+    </form>
+    
+    <div class="footer-text">
+        <strong>Endereço:</strong> Rua Governador José Sarney, S/N - Ramal<br>
+        Prefeitura Municipal de Bacabal - MA
+    </div>
+</div>
+
+<script>
+    document.getElementById('formWpp').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const nome = document.getElementById('nome').value;
+        const ubs = document.getElementById('ubs').value;
+        const dataOriginal = document.getElementById('data').value;
+        const turno = document.getElementById('turno').value;
+
+        // Formatação da data de AAAA-MM-DD para DD/MM/AAAA
+        const dataFormatada = dataOriginal.split('-').reverse().join('/');
+
+        // NÚMERO ATUALIZADO: +55 99 98103-6120
+        const numeroTelefone = "5599981036120"; 
+        
+        const mensagem = `*SOLICITAÇÃO DE AGENDAMENTO - LACEN*%0A%0A` +
+                         `*Paciente:* ${nome}%0A` +
+                         `*UBS de Origem:* ${ubs}%0A` +
+                         `*Data:* ${dataFormatada}%0A` +
+                         `*Turno:* ${turno}%0A%0A` +
+                         `_Por favor, aguarde a confirmação dos nossos atendentes._`;
+
+        const url = `https://api.whatsapp.com/send?phone=${numeroTelefone}&text=${mensagem}`;
+
+        window.open(url, '_blank');
+    });
+</script>
+
+</body>
+</html>
